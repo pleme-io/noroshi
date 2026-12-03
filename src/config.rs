@@ -50,6 +50,8 @@ pub struct Render {
 pub struct NtfyConfig {
     #[serde(default = "default_server")]
     pub server: String,
+    #[serde(default)]
+    pub servers: Vec<String>,
     pub topic_file: PathBuf,
     #[serde(default)]
     pub priorities: BTreeMap<String, i64>,
@@ -304,6 +306,15 @@ fn is_authority(host: &str) -> bool {
 
 impl NtfyConfig {
     #[must_use]
+    pub fn targets(&self) -> Vec<String> {
+        if self.servers.is_empty() {
+            vec![self.server.clone()]
+        } else {
+            self.servers.clone()
+        }
+    }
+
+    #[must_use]
     pub fn priority(&self, event: &str) -> Priority {
         self.priorities
             .get(event)
@@ -335,10 +346,36 @@ mod tests {
         assert_eq!(n.priority("Stop").get(), 5);
         assert_eq!(n.priority("Notification"), Priority::DEFAULT);
         assert_eq!(n.server, DEFAULT_NTFY_SERVER);
+        assert_eq!(n.targets(), vec![DEFAULT_NTFY_SERVER.to_string()]);
         assert_eq!(cfg.policy("Stop"), Policy::Signal);
         assert_eq!(cfg.policy("Notification"), Policy::Silent);
         assert_eq!(cfg.policy("SessionEnd"), Policy::Silent);
         assert_eq!(cfg.problems().len(), 2);
+    }
+
+    #[test]
+    fn servers_lists_every_ntfy_target_in_order_and_server_stays_the_single_spelling() {
+        let dir = tempfile::tempdir().unwrap();
+        let many = write(
+            dir.path(),
+            "many.yaml",
+            "ntfy:\n  servers: [\"https://fleet.example:2586\", \"https://ntfy.sh\"]\n  topic_file: /t\n",
+        );
+        let n = Config::load_layers(&[many]).unwrap().ntfy.unwrap();
+        assert_eq!(
+            n.targets(),
+            vec![
+                "https://fleet.example:2586".to_string(),
+                "https://ntfy.sh".to_string()
+            ]
+        );
+        let one = write(
+            dir.path(),
+            "one.yaml",
+            "ntfy:\n  server: https://fleet.example:2586\n  topic_file: /t\n",
+        );
+        let n = Config::load_layers(&[one]).unwrap().ntfy.unwrap();
+        assert_eq!(n.targets(), vec!["https://fleet.example:2586".to_string()]);
     }
 
     #[test]

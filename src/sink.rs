@@ -99,7 +99,7 @@ impl Transport for Ureq {
 }
 
 pub trait Sink {
-    fn name(&self) -> &'static str;
+    fn name(&self) -> String;
 
     /// # Errors
     ///
@@ -132,8 +132,8 @@ pub struct Discord {
 }
 
 impl Sink for Discord {
-    fn name(&self) -> &'static str {
-        "discord"
+    fn name(&self) -> String {
+        "discord".into()
     }
 
     fn request(&self, alert: &Alert) -> Result<HttpRequest, SinkError> {
@@ -213,8 +213,8 @@ fn valid_topic(topic: &str) -> bool {
 }
 
 impl Sink for Ntfy {
-    fn name(&self) -> &'static str {
-        "ntfy"
+    fn name(&self) -> String {
+        format!("ntfy {}", self.config.server.trim_end_matches('/'))
     }
 
     fn request(&self, alert: &Alert) -> Result<HttpRequest, SinkError> {
@@ -290,10 +290,16 @@ pub fn sinks(config: &Config) -> Vec<Box<dyn Sink>> {
         }));
     }
     if let Some(ntfy) = &config.ntfy {
-        out.push(Box::new(Ntfy {
-            config: ntfy.clone(),
-            render: config.render.clone(),
-        }));
+        for server in ntfy.targets() {
+            out.push(Box::new(Ntfy {
+                config: NtfyConfig {
+                    server,
+                    servers: Vec::new(),
+                    ..ntfy.clone()
+                },
+                render: config.render.clone(),
+            }));
+        }
     }
     out
 }
@@ -376,6 +382,7 @@ mod tests {
         Ntfy {
             config: NtfyConfig {
                 server: "https://ntfy.example/".into(),
+                servers: Vec::new(),
                 topic_file,
                 priorities: BTreeMap::from([("Stop".into(), 5), ("Notification".into(), 4)]),
                 tags: BTreeMap::from([("Stop".into(), vec!["white_check_mark".into()])]),
@@ -579,7 +586,7 @@ mod tests {
         let all = sinks(&config);
         assert_eq!(
             all.iter().map(|s| s.name()).collect::<Vec<_>>(),
-            ["discord", "ntfy"]
+            ["discord", "ntfy https://ntfy.example"]
         );
         let t = recording(200);
         let results: Vec<_> = all
@@ -589,6 +596,56 @@ mod tests {
         assert!(matches!(results[0], Err(SinkError::Missing(_))));
         assert_eq!(results[1], Ok(200));
         assert_eq!(t.sent.borrow().len(), 1);
+    }
+
+    struct Down {
+        host: &'static str,
+        sent: RefCell<Vec<String>>,
+    }
+
+    impl Transport for Down {
+        fn send(&self, request: &HttpRequest) -> Result<u16, String> {
+            self.sent.borrow_mut().push(request.url.clone());
+            if request.url.contains(self.host) {
+                Err("timed out".into())
+            } else {
+                Ok(200)
+            }
+        }
+    }
+
+    #[test]
+    fn every_ntfy_server_gets_its_own_copy_and_one_down_leaves_the_others_delivering() {
+        let dir = tempfile::tempdir().unwrap();
+        let config = Config {
+            ntfy: Some(NtfyConfig {
+                servers: vec![
+                    "https://fleet.example:2586/".into(),
+                    "https://ntfy.sh".into(),
+                ],
+                ..ntfy(secret(&dir, "topic", "t0p1c")).config
+            }),
+            ..Config::default()
+        };
+        let all = sinks(&config);
+        assert_eq!(
+            all.iter().map(|s| s.name()).collect::<Vec<_>>(),
+            ["ntfy https://fleet.example:2586", "ntfy https://ntfy.sh"]
+        );
+        let t = Down {
+            host: "ntfy.sh",
+            sent: RefCell::new(Vec::new()),
+        };
+        let results: Vec<_> = all
+            .iter()
+            .map(|s| deliver_message(s.as_ref(), &composed(), &t))
+            .collect();
+        assert_eq!(results[0], Ok(200));
+        assert_eq!(results[1], Err(SinkError::Transport("timed out".into())));
+        assert_eq!(
+            *t.sent.borrow(),
+            ["https://fleet.example:2586/", "https://ntfy.sh/"]
+        );
     }
 
     #[test]

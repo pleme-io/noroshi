@@ -28,7 +28,8 @@ events:                         # per event: signal | silent; unlisted = silent
   SubagentStop: silent
   SessionEnd: silent
 ntfy:
-  server: https://ntfy.sh       # default
+  server: https://ntfy.sh       # default; the single-server spelling
+  servers: [https://plo.example.ts.net:2586, https://ntfy.sh]  # each gets its own copy; replaces server
   topic_file: /path/to/topic    # read at run time; the topic is a secret
   priorities: { Stop: 5, Notification: 4 }   # 1..5, default 3
   tags: { Stop: [white_check_mark] }
@@ -37,6 +38,11 @@ webhook_url_file: /path/to/discord-webhook   # optional Discord backend
 webhook_hosts: [discord.com, discordapp.com] # default; replaces, never adds
 mention: "<@123>"                            # optional Discord mention
 ```
+
+Every `servers` entry is a separate ntfy backend: a message is published to
+each, one failure never stops the others, and `noroshi send` succeeds when any
+one delivers. A fleet's own ntfy goes first and ntfy.sh stays as the phone's
+fan-out copy.
 
 Secrets are never values in the config, only paths read when an alert fires, so
 a topic or webhook never lands in a Nix store path. ntfy is published as JSON to

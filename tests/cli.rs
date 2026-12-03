@@ -132,7 +132,9 @@ fn test_subcommand_sends_one_alert_with_the_event_priority() {
     noroshi(&dir, &["test", "--event", "Notification"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("backend ntfy: sent (HTTP 200)"));
+        .stdout(predicate::str::contains(format!(
+            "backend ntfy {url}: sent (HTTP 200)"
+        )));
     let got = rx.recv_timeout(std::time::Duration::from_secs(5)).unwrap();
     assert_eq!(got.body["priority"], 4);
     assert_eq!(
@@ -147,7 +149,9 @@ fn check_reports_readiness_without_printing_the_topic() {
     noroshi(&dir, &["check"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("backend ntfy: ready"))
+        .stdout(predicate::str::contains(
+            "backend ntfy https://ntfy.sh: ready",
+        ))
         .stdout(predicate::str::contains("unit-test-topic").not());
     std::fs::remove_file(dir.path().join("topic")).unwrap();
     noroshi(&dir, &["check"])
@@ -343,7 +347,9 @@ fn hook_explain_reports_the_signal_and_each_delivery_but_no_payload_or_secret() 
         .success()
         .stdout(predicate::str::is_empty())
         .stderr(predicate::str::contains("noroshi: signal: Stop"))
-        .stderr(predicate::str::contains("noroshi: ntfy: sent (HTTP 200)"))
+        .stderr(predicate::str::contains(format!(
+            "noroshi: ntfy {url}: sent (HTTP 200)"
+        )))
         .stderr(predicate::str::contains("secret code").not())
         .stderr(predicate::str::contains("unit-test-topic").not());
     assert!(rx.recv_timeout(std::time::Duration::from_secs(5)).is_ok());
@@ -357,7 +363,9 @@ fn hook_explain_exits_zero_when_delivery_fails() {
         .assert()
         .success()
         .stdout(predicate::str::is_empty())
-        .stderr(predicate::str::contains("noroshi: ntfy: "));
+        .stderr(predicate::str::contains(
+            "noroshi: ntfy http://127.0.0.1:9: ",
+        ));
 }
 
 #[test]
