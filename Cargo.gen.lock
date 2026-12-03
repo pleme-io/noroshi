@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "f3ab21b3edd8889606a90d4cc5c553666e8244e7b44cc92269448f96b3e02e82",
+  "cargo_lock_sha256": "945acbf3e8b1d81e0ffd306673442c3906b08dc46000b1a20f2c2be3d3bf0046",
   "manifest_sha256": {
-    "Cargo.toml": "24ed057beb091b5df39bc27cb07cae6fd9a42388445e4d9c23a91b778c9e5641"
+    "Cargo.toml": "0d0b583353a71cbe326a9dfe93223e1a557cdad8838a386a87c261610ec92649"
   },
   "target_resolves": {
     "base": {
@@ -25,11 +25,11 @@
           "std"
         ]
       },
-      "anstream-1.0.0": {
+      "anstream-1.0.1": {
         "runtime_dependencies": [
           {
             "name": "anstyle",
-            "package_key": "anstyle-1.0.14",
+            "package_key": "anstyle-1.0.15",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -39,7 +39,7 @@
           },
           {
             "name": "anstyle_parse",
-            "package_key": "anstyle-parse-1.0.0",
+            "package_key": "anstyle-parse-1.0.1",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -49,7 +49,7 @@
           },
           {
             "name": "anstyle_query",
-            "package_key": "anstyle-query-1.1.5",
+            "package_key": "anstyle-query-1.1.6",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -59,7 +59,7 @@
           },
           {
             "name": "colorchoice",
-            "package_key": "colorchoice-1.0.5",
+            "package_key": "colorchoice-1.0.6",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -95,7 +95,7 @@
           "wincon"
         ]
       },
-      "anstyle-1.0.14": {
+      "anstyle-1.0.15": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -103,7 +103,7 @@
           "std"
         ]
       },
-      "anstyle-parse-1.0.0": {
+      "anstyle-parse-1.0.1": {
         "runtime_dependencies": [
           {
             "name": "utf8parse",
@@ -122,12 +122,12 @@
           "utf8"
         ]
       },
-      "anstyle-query-1.1.5": {
+      "anstyle-query-1.1.6": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "anyhow-1.0.104": {
+      "anyhow-1.0.105": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -135,7 +135,7 @@
           "std"
         ]
       },
-      "arc-swap-1.9.4": {
+      "arc-swap-1.9.5": {
         "runtime_dependencies": [
           {
             "name": "rustversion",
@@ -151,7 +151,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "arrayvec-0.7.8": {
+      "arrayvec-0.7.9": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -160,7 +160,7 @@
         "runtime_dependencies": [
           {
             "name": "anstyle",
-            "package_key": "anstyle-1.0.14",
+            "package_key": "anstyle-1.0.15",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -170,7 +170,7 @@
           },
           {
             "name": "bstr",
-            "package_key": "bstr-1.13.1",
+            "package_key": "bstr-1.14.0",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -287,7 +287,7 @@
           "std"
         ]
       },
-      "bstr-1.13.1": {
+      "bstr-1.14.0": {
         "runtime_dependencies": [
           {
             "name": "memchr",
@@ -301,7 +301,7 @@
           },
           {
             "name": "regex_automata",
-            "package_key": "regex-automata-0.4.18",
+            "package_key": "regex-automata-0.4.19",
             "kind": "normal",
             "features": [
               "dfa-search"
@@ -320,7 +320,7 @@
           "unicode"
         ]
       },
-      "bytes-1.12.1": {
+      "bytes-1.12.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -328,11 +328,11 @@
           "std"
         ]
       },
-      "cc-1.11.1": {
+      "cc-1.12.0": {
         "runtime_dependencies": [
           {
             "name": "find_msvc_tools",
-            "package_key": "find-msvc-tools-0.1.15",
+            "package_key": "find-msvc-tools-0.1.16",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -411,11 +411,11 @@
           "windows-link"
         ]
       },
-      "clap-4.6.7": {
+      "clap-4.6.10": {
         "runtime_dependencies": [
           {
             "name": "clap_builder",
-            "package_key": "clap_builder-4.6.7",
+            "package_key": "clap_builder-4.6.10",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -425,7 +425,7 @@
           },
           {
             "name": "clap_derive",
-            "package_key": "clap_derive-4.6.7",
+            "package_key": "clap_derive-4.6.9",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -446,11 +446,11 @@
           "usage"
         ]
       },
-      "clap_builder-4.6.7": {
+      "clap_builder-4.6.10": {
         "runtime_dependencies": [
           {
             "name": "anstream",
-            "package_key": "anstream-1.0.0",
+            "package_key": "anstream-1.0.1",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -460,7 +460,7 @@
           },
           {
             "name": "anstyle",
-            "package_key": "anstyle-1.0.14",
+            "package_key": "anstyle-1.0.15",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -470,7 +470,7 @@
           },
           {
             "name": "clap_lex",
-            "package_key": "clap_lex-1.1.1",
+            "package_key": "clap_lex-1.1.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -499,7 +499,7 @@
           "usage"
         ]
       },
-      "clap_derive-4.6.7": {
+      "clap_derive-4.6.9": {
         "runtime_dependencies": [
           {
             "name": "heck",
@@ -549,19 +549,30 @@
           "default"
         ]
       },
-      "clap_lex-1.1.1": {
+      "clap_lex-1.1.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "colorchoice-1.0.5": {
+      "colorchoice-1.0.6": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "constant_time_eq-0.4.2": {
+      "constant_time_eq-0.6.2": {
         "runtime_dependencies": [],
-        "build_dependencies": [],
+        "build_dependencies": [
+          {
+            "name": "rustversion",
+            "package_key": "rustversion-1.0.23",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
         "features": [
           "std"
         ]
@@ -581,7 +592,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "errno-0.3.14": {
+      "errno-0.3.15": {
         "runtime_dependencies": [
           {
             "name": "libc",
@@ -690,7 +701,7 @@
           "toml"
         ]
       },
-      "find-msvc-tools-0.1.15": {
+      "find-msvc-tools-0.1.16": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -715,7 +726,7 @@
           "ratio"
         ]
       },
-      "gen-macros-0.1.55": {
+      "gen-macros-0.1.59": {
         "runtime_dependencies": [
           {
             "name": "proc_macro2",
@@ -754,11 +765,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "gen-platform-0.1.55": {
+      "gen-platform-0.1.59": {
         "runtime_dependencies": [
           {
             "name": "gen_macros",
-            "package_key": "gen-macros-0.1.55",
+            "package_key": "gen-macros-0.1.59",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -768,7 +779,7 @@
           },
           {
             "name": "gen_types",
-            "package_key": "gen-types-0.1.55",
+            "package_key": "gen-types-0.1.59",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -822,11 +833,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "gen-types-0.1.55": {
+      "gen-types-0.1.59": {
         "runtime_dependencies": [
           {
             "name": "blake3",
-            "package_key": "blake3-1.8.7",
+            "package_key": "blake3-1.8.9",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1026,7 +1037,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "hashbrown-0.17.1": {
+      "hashbrown-0.17.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -1036,11 +1047,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "http-1.5.0": {
+      "http-1.6.0": {
         "runtime_dependencies": [
           {
             "name": "bytes",
-            "package_key": "bytes-1.12.1",
+            "package_key": "bytes-1.12.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1083,7 +1094,7 @@
           },
           {
             "name": "hashbrown",
-            "package_key": "hashbrown-0.17.1",
+            "package_key": "hashbrown-0.17.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1157,11 +1168,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "noroshi-0.1.3": {
+      "noroshi-0.1.4": {
         "runtime_dependencies": [
           {
             "name": "anyhow",
-            "package_key": "anyhow-1.0.104",
+            "package_key": "anyhow-1.0.105",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1171,7 +1182,7 @@
           },
           {
             "name": "clap",
-            "package_key": "clap-4.6.7",
+            "package_key": "clap-4.6.10",
             "kind": "normal",
             "features": [
               "derive"
@@ -1225,7 +1236,7 @@
           },
           {
             "name": "shikumi",
-            "package_key": "shikumi-0.1.1084",
+            "package_key": "shikumi-0.1.1086",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1245,7 +1256,7 @@
           },
           {
             "name": "ureq",
-            "package_key": "ureq-3.5.1",
+            "package_key": "ureq-3.5.2",
             "kind": "normal",
             "features": [
               "rustls"
@@ -1405,7 +1416,7 @@
           "std"
         ]
       },
-      "pin-project-lite-0.2.17": {
+      "pin-project-lite-0.2.19": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -1414,7 +1425,7 @@
         "runtime_dependencies": [
           {
             "name": "anstyle",
-            "package_key": "anstyle-1.0.14",
+            "package_key": "anstyle-1.0.15",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1464,7 +1475,7 @@
           },
           {
             "name": "regex",
-            "package_key": "regex-1.13.1",
+            "package_key": "regex-1.13.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1665,7 +1676,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "regex-1.13.1": {
+      "regex-1.13.2": {
         "runtime_dependencies": [
           {
             "name": "aho_corasick",
@@ -1689,7 +1700,7 @@
           },
           {
             "name": "regex_automata",
-            "package_key": "regex-automata-0.4.18",
+            "package_key": "regex-automata-0.4.19",
             "kind": "normal",
             "features": [
               "alloc",
@@ -1704,7 +1715,7 @@
           },
           {
             "name": "regex_syntax",
-            "package_key": "regex-syntax-0.8.11",
+            "package_key": "regex-syntax-0.8.12",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1734,7 +1745,7 @@
           "unicode-segment"
         ]
       },
-      "regex-automata-0.4.18": {
+      "regex-automata-0.4.19": {
         "runtime_dependencies": [
           {
             "name": "aho_corasick",
@@ -1758,7 +1769,7 @@
           },
           {
             "name": "regex_syntax",
-            "package_key": "regex-syntax-0.8.11",
+            "package_key": "regex-syntax-0.8.12",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1794,7 +1805,7 @@
           "unicode-word-boundary"
         ]
       },
-      "regex-syntax-0.8.11": {
+      "regex-syntax-0.8.12": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -1810,7 +1821,7 @@
           "unicode-segment"
         ]
       },
-      "rustls-0.23.46": {
+      "rustls-0.23.48": {
         "runtime_dependencies": [
           {
             "name": "log",
@@ -1847,7 +1858,7 @@
           },
           {
             "name": "pki_types",
-            "package_key": "rustls-pki-types-1.15.1",
+            "package_key": "rustls-pki-types-1.16.0",
             "kind": "normal",
             "features": [
               "alloc"
@@ -1859,7 +1870,7 @@
           },
           {
             "name": "webpki",
-            "package_key": "rustls-webpki-0.103.16",
+            "package_key": "rustls-webpki-0.103.17",
             "kind": "normal",
             "features": [
               "alloc"
@@ -1881,7 +1892,7 @@
           },
           {
             "name": "zeroize",
-            "package_key": "zeroize-1.9.1",
+            "package_key": "zeroize-1.9.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1899,11 +1910,11 @@
           "tls12"
         ]
       },
-      "rustls-pki-types-1.15.1": {
+      "rustls-pki-types-1.16.0": {
         "runtime_dependencies": [
           {
             "name": "zeroize",
-            "package_key": "zeroize-1.9.1",
+            "package_key": "zeroize-1.9.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1919,7 +1930,7 @@
           "std"
         ]
       },
-      "rustls-webpki-0.103.16": {
+      "rustls-webpki-0.103.17": {
         "runtime_dependencies": [
           {
             "name": "ring",
@@ -1933,7 +1944,7 @@
           },
           {
             "name": "pki_types",
-            "package_key": "rustls-pki-types-1.15.1",
+            "package_key": "rustls-pki-types-1.16.0",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -2397,11 +2408,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "shikumi-0.1.1084": {
+      "shikumi-0.1.1086": {
         "runtime_dependencies": [
           {
             "name": "arc_swap",
-            "package_key": "arc-swap-1.9.4",
+            "package_key": "arc-swap-1.9.5",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2434,7 +2445,7 @@
           },
           {
             "name": "gen_platform",
-            "package_key": "gen-platform-0.1.55",
+            "package_key": "gen-platform-0.1.59",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2444,7 +2455,7 @@
           },
           {
             "name": "gen_types",
-            "package_key": "gen-types-0.1.55",
+            "package_key": "gen-types-0.1.59",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2927,7 +2938,7 @@
         "runtime_dependencies": [
           {
             "name": "pin_project_lite",
-            "package_key": "pin-project-lite-0.2.17",
+            "package_key": "pin-project-lite-0.2.19",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -3066,7 +3077,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "ureq-3.5.1": {
+      "ureq-3.5.2": {
         "runtime_dependencies": [
           {
             "name": "base64",
@@ -3102,7 +3113,7 @@
           },
           {
             "name": "rustls",
-            "package_key": "rustls-0.23.46",
+            "package_key": "rustls-0.23.48",
             "kind": "normal",
             "features": [
               "logging",
@@ -3116,7 +3127,7 @@
           },
           {
             "name": "rustls_pki_types",
-            "package_key": "rustls-pki-types-1.15.1",
+            "package_key": "rustls-pki-types-1.16.0",
             "kind": "normal",
             "features": [
               "std"
@@ -3150,7 +3161,7 @@
           },
           {
             "name": "webpki_roots",
-            "package_key": "webpki-roots-1.0.11",
+            "package_key": "webpki-roots-1.0.12",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -3185,7 +3196,7 @@
           },
           {
             "name": "http",
-            "package_key": "http-1.5.0",
+            "package_key": "http-1.6.0",
             "kind": "normal",
             "features": [
               "std"
@@ -3257,7 +3268,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "walkdir-2.5.0": {
+      "walkdir-2.5.1": {
         "runtime_dependencies": [
           {
             "name": "same_file",
@@ -3273,11 +3284,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "webpki-roots-1.0.11": {
+      "webpki-roots-1.0.12": {
         "runtime_dependencies": [
           {
             "name": "pki_types",
-            "package_key": "rustls-pki-types-1.15.1",
+            "package_key": "rustls-pki-types-1.16.0",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -3307,7 +3318,7 @@
           "std"
         ]
       },
-      "zeroize-1.9.1": {
+      "zeroize-1.9.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -3324,11 +3335,11 @@
     "targets": {
       "aarch64-apple-darwin": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3348,7 +3359,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3360,7 +3371,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -3476,7 +3487,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -3609,7 +3620,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -3638,7 +3649,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3648,7 +3659,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3658,7 +3669,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3699,11 +3710,11 @@
       },
       "aarch64-unknown-linux-gnu": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3723,7 +3734,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -3735,7 +3746,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -3820,7 +3831,7 @@
               "no_std"
             ]
           },
-          "mio-1.2.4": {
+          "mio-1.2.5": {
             "runtime_dependencies": [
               {
                 "name": "libc",
@@ -3885,7 +3896,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -3897,7 +3908,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -3919,7 +3930,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -3992,7 +4003,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4021,7 +4032,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4031,7 +4042,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4041,7 +4052,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4113,11 +4124,11 @@
       },
       "aarch64-unknown-linux-musl": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4137,7 +4148,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4149,7 +4160,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -4234,7 +4245,7 @@
               "no_std"
             ]
           },
-          "mio-1.2.4": {
+          "mio-1.2.5": {
             "runtime_dependencies": [
               {
                 "name": "libc",
@@ -4299,7 +4310,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -4311,7 +4322,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -4333,7 +4344,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -4406,7 +4417,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4435,7 +4446,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4445,7 +4456,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4455,7 +4466,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4527,11 +4538,11 @@
       },
       "x86_64-apple-darwin": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4551,7 +4562,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4573,7 +4584,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -4694,7 +4705,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -4807,7 +4818,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4836,7 +4847,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4846,7 +4857,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4856,7 +4867,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4897,11 +4908,11 @@
       },
       "x86_64-unknown-linux-gnu": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4921,7 +4932,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -4943,7 +4954,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -5033,7 +5044,7 @@
               "no_std"
             ]
           },
-          "mio-1.2.4": {
+          "mio-1.2.5": {
             "runtime_dependencies": [
               {
                 "name": "libc",
@@ -5098,7 +5109,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -5110,7 +5121,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -5132,7 +5143,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -5185,7 +5196,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -5214,7 +5225,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5224,7 +5235,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5234,7 +5245,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5306,11 +5317,11 @@
       },
       "x86_64-unknown-linux-musl": {
         "overrides": {
-          "blake3-1.8.7": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5330,7 +5341,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5352,7 +5363,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -5442,7 +5453,7 @@
               "no_std"
             ]
           },
-          "mio-1.2.4": {
+          "mio-1.2.5": {
             "runtime_dependencies": [
               {
                 "name": "libc",
@@ -5507,7 +5518,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -5519,7 +5530,7 @@
               },
               {
                 "name": "mio",
-                "package_key": "mio-1.2.4",
+                "package_key": "mio-1.2.5",
                 "kind": "normal",
                 "features": [
                   "os-ext"
@@ -5541,7 +5552,7 @@
               },
               {
                 "name": "walkdir",
-                "package_key": "walkdir-2.5.0",
+                "package_key": "walkdir-2.5.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -5594,7 +5605,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.11.1",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -5623,7 +5634,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5633,7 +5644,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5643,7 +5654,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -5719,26 +5730,26 @@
     "aho-corasick-1.1.5": {
       "edition": "2021"
     },
-    "anstream-1.0.0": {
+    "anstream-1.0.1": {
       "edition": "2021"
     },
-    "anstyle-1.0.14": {
+    "anstyle-1.0.15": {
       "edition": "2021"
     },
-    "anstyle-parse-1.0.0": {
+    "anstyle-parse-1.0.1": {
       "edition": "2021"
     },
-    "anstyle-query-1.1.5": {
+    "anstyle-query-1.1.6": {
       "edition": "2021"
     },
-    "anyhow-1.0.104": {
+    "anyhow-1.0.105": {
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "arc-swap-1.9.4": {
+    "arc-swap-1.9.5": {
       "edition": "2018"
     },
-    "arrayvec-0.7.8": {
+    "arrayvec-0.7.9": {
       "edition": "2018"
     },
     "assert_cmd-2.2.2": {
@@ -5764,17 +5775,17 @@
     "bitflags-2.13.2": {
       "edition": "2021"
     },
-    "blake3-1.8.7": {
+    "blake3-1.8.9": {
       "edition": "2024",
       "build_script": "build.rs"
     },
-    "bstr-1.13.1": {
+    "bstr-1.14.0": {
       "edition": "2021"
     },
-    "bytes-1.12.1": {
+    "bytes-1.12.2": {
       "edition": "2021"
     },
-    "cc-1.11.1": {
+    "cc-1.12.0": {
       "edition": "2021"
     },
     "cfg-if-1.0.5": {
@@ -5783,7 +5794,7 @@
     "chrono-0.4.45": {
       "edition": "2021"
     },
-    "clap-4.6.7": {
+    "clap-4.6.10": {
       "edition": "2024",
       "binaries": [
         {
@@ -5792,21 +5803,22 @@
         }
       ]
     },
-    "clap_builder-4.6.7": {
+    "clap_builder-4.6.10": {
       "edition": "2024"
     },
-    "clap_derive-4.6.7": {
+    "clap_derive-4.6.9": {
       "edition": "2024",
       "proc_macro": true
     },
-    "clap_lex-1.1.1": {
+    "clap_lex-1.1.2": {
       "edition": "2024"
     },
-    "colorchoice-1.0.5": {
+    "colorchoice-1.0.6": {
       "edition": "2021"
     },
-    "constant_time_eq-0.4.2": {
-      "edition": "2024"
+    "constant_time_eq-0.6.2": {
+      "edition": "2021",
+      "build_script": "build.rs"
     },
     "core-foundation-sys-0.8.7": {
       "edition": "2018"
@@ -5823,7 +5835,7 @@
     "equivalent-1.0.3": {
       "edition": "2015"
     },
-    "errno-0.3.14": {
+    "errno-0.3.15": {
       "edition": "2018"
     },
     "fastrand-2.5.0": {
@@ -5833,20 +5845,20 @@
       "edition": "2018",
       "build_script": "build.rs"
     },
-    "find-msvc-tools-0.1.15": {
+    "find-msvc-tools-0.1.16": {
       "edition": "2021"
     },
     "float-cmp-0.10.0": {
       "edition": "2018"
     },
-    "gen-macros-0.1.55": {
+    "gen-macros-0.1.59": {
       "edition": "2024",
       "proc_macro": true
     },
-    "gen-platform-0.1.55": {
+    "gen-platform-0.1.59": {
       "edition": "2024"
     },
-    "gen-types-0.1.55": {
+    "gen-types-0.1.59": {
       "edition": "2024"
     },
     "getrandom-0.2.17": {
@@ -5856,13 +5868,13 @@
       "edition": "2024",
       "build_script": "build.rs"
     },
-    "hashbrown-0.17.1": {
+    "hashbrown-0.17.2": {
       "edition": "2024"
     },
     "heck-0.5.0": {
       "edition": "2021"
     },
-    "http-1.5.0": {
+    "http-1.6.0": {
       "edition": "2021"
     },
     "httparse-1.10.1": {
@@ -5907,13 +5919,13 @@
     "memchr-2.8.3": {
       "edition": "2021"
     },
-    "mio-1.2.4": {
+    "mio-1.2.5": {
       "edition": "2021"
     },
     "normalize-line-endings-0.3.0": {
       "edition": "2015"
     },
-    "noroshi-0.1.3": {
+    "noroshi-0.1.4": {
       "edition": "2024",
       "lib_target": {
         "name": "noroshi",
@@ -5958,7 +5970,7 @@
     "percent-encoding-2.3.2": {
       "edition": "2018"
     },
-    "pin-project-lite-0.2.17": {
+    "pin-project-lite-0.2.19": {
       "edition": "2018"
     },
     "predicates-3.1.4": {
@@ -5990,13 +6002,13 @@
       "edition": "2021",
       "proc_macro": true
     },
-    "regex-1.13.1": {
+    "regex-1.13.2": {
       "edition": "2021"
     },
-    "regex-automata-0.4.18": {
+    "regex-automata-0.4.19": {
       "edition": "2021"
     },
-    "regex-syntax-0.8.11": {
+    "regex-syntax-0.8.12": {
       "edition": "2021"
     },
     "ring-0.17.14": {
@@ -6008,14 +6020,14 @@
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "rustls-0.23.46": {
+    "rustls-0.23.48": {
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "rustls-pki-types-1.15.1": {
+    "rustls-pki-types-1.16.0": {
       "edition": "2021"
     },
-    "rustls-webpki-0.103.16": {
+    "rustls-webpki-0.103.17": {
       "edition": "2021",
       "lib_target": {
         "name": "webpki",
@@ -6072,7 +6084,7 @@
     "serde_yaml-0.9.34+deprecated": {
       "edition": "2021"
     },
-    "shikumi-0.1.1084": {
+    "shikumi-0.1.1086": {
       "edition": "2024"
     },
     "shlex-2.0.1": {
@@ -6162,7 +6174,7 @@
     "untrusted-0.9.0": {
       "edition": "2018"
     },
-    "ureq-3.5.1": {
+    "ureq-3.5.2": {
       "edition": "2024"
     },
     "ureq-proto-0.7.1": {
@@ -6194,10 +6206,10 @@
         }
       ]
     },
-    "walkdir-2.5.0": {
+    "walkdir-2.5.1": {
       "edition": "2018"
     },
-    "webpki-roots-1.0.11": {
+    "webpki-roots-1.0.12": {
       "edition": "2021"
     },
     "winnow-0.7.15": {
@@ -6206,7 +6218,7 @@
     "yansi-1.0.1": {
       "edition": "2021"
     },
-    "zeroize-1.9.1": {
+    "zeroize-1.9.2": {
       "edition": "2024"
     },
     "zmij-1.0.23": {
