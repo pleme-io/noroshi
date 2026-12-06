@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "945acbf3e8b1d81e0ffd306673442c3906b08dc46000b1a20f2c2be3d3bf0046",
+  "cargo_lock_sha256": "a73b68936dec11eb9d9a8e20767675254579814a4547ea641d61dcb31d626b81",
   "manifest_sha256": {
-    "Cargo.toml": "6c2b559c62f421887891e0fdf57577bb6efe18eb514fa8fa2f120a27d9c25702"
+    "Cargo.toml": "bba4e4a2641d1af616028327477d55be2b08acb7d27bbcab7e48588e5de6fa22"
   },
   "target_resolves": {
     "base": {
@@ -10,7 +10,7 @@
         "runtime_dependencies": [
           {
             "name": "memchr",
-            "package_key": "memchr-2.8.3",
+            "package_key": "memchr-2.8.4",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -272,6 +272,95 @@
         "build_dependencies": [],
         "features": []
       },
+      "aws-lc-rs-1.19.0": {
+        "runtime_dependencies": [
+          {
+            "name": "aws_lc_sys",
+            "package_key": "aws-lc-sys-0.47.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "zeroize",
+            "package_key": "zeroize-1.9.2",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "aws-lc-sys",
+          "prebuilt-nasm"
+        ]
+      },
+      "aws-lc-sys-0.47.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [
+          {
+            "name": "cc",
+            "package_key": "cc-1.13.0",
+            "kind": "build",
+            "features": [
+              "parallel"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "cmake",
+            "package_key": "cmake-0.1.58",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "dunce",
+            "package_key": "dunce-1.0.5",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "fs_extra",
+            "package_key": "fs_extra-1.3.0",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "pkg_config",
+            "package_key": "pkg-config-0.3.34",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": "cfg(unix)",
+            "tree": "host"
+          }
+        ],
+        "features": [
+          "prebuilt-nasm"
+        ]
+      },
       "base64-0.23.1": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -291,7 +380,7 @@
         "runtime_dependencies": [
           {
             "name": "memchr",
-            "package_key": "memchr-2.8.3",
+            "package_key": "memchr-2.8.4",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -328,16 +417,36 @@
           "std"
         ]
       },
-      "cc-1.12.0": {
+      "cc-1.13.0": {
         "runtime_dependencies": [
           {
             "name": "find_msvc_tools",
-            "package_key": "find-msvc-tools-0.1.16",
+            "package_key": "find-msvc-tools-0.1.17",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
             "optional": false,
             "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "jobserver",
+            "package_key": "jobserver-0.1.35",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "libc",
+            "package_key": "libc-0.2.191",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": "cfg(unix)",
             "tree": "target"
           },
           {
@@ -352,7 +461,9 @@
           }
         ],
         "build_dependencies": [],
-        "features": []
+        "features": [
+          "parallel"
+        ]
       },
       "cfg-if-1.0.5": {
         "runtime_dependencies": [],
@@ -554,6 +665,22 @@
         "build_dependencies": [],
         "features": []
       },
+      "cmake-0.1.58": {
+        "runtime_dependencies": [
+          {
+            "name": "cc",
+            "package_key": "cc-1.13.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "colorchoice-1.0.6": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -578,6 +705,11 @@
         ]
       },
       "difflib-0.4.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "dunce-1.0.5": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -701,7 +833,7 @@
           "toml"
         ]
       },
-      "find-msvc-tools-0.1.16": {
+      "find-msvc-tools-0.1.17": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -725,6 +857,11 @@
           "num-traits",
           "ratio"
         ]
+      },
+      "fs_extra-1.3.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
       },
       "gen-macros-0.1.59": {
         "runtime_dependencies": [
@@ -1035,7 +1172,9 @@
           }
         ],
         "build_dependencies": [],
-        "features": []
+        "features": [
+          "std"
+        ]
       },
       "hashbrown-0.17.2": {
         "runtime_dependencies": [],
@@ -1142,6 +1281,22 @@
         "build_dependencies": [],
         "features": []
       },
+      "jobserver-0.1.35": {
+        "runtime_dependencies": [
+          {
+            "name": "libc",
+            "package_key": "libc-0.2.191",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": "cfg(unix)",
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "libc-0.2.191": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -1155,7 +1310,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "memchr-2.8.3": {
+      "memchr-2.8.4": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -1168,7 +1323,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "noroshi-0.1.4": {
+      "noroshi-0.1.5": {
         "runtime_dependencies": [
           {
             "name": "anyhow",
@@ -1256,7 +1411,7 @@
           },
           {
             "name": "ureq",
-            "package_key": "ureq-3.5.2",
+            "package_key": "ureq-3.6.0",
             "kind": "normal",
             "features": [
               "rustls",
@@ -1418,6 +1573,11 @@
         ]
       },
       "pin-project-lite-0.2.19": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "pkg-config-0.3.34": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -1691,7 +1851,7 @@
           },
           {
             "name": "memchr",
-            "package_key": "memchr-2.8.3",
+            "package_key": "memchr-2.8.4",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1760,7 +1920,7 @@
           },
           {
             "name": "memchr",
-            "package_key": "memchr-2.8.3",
+            "package_key": "memchr-2.8.4",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1825,6 +1985,16 @@
       "rustls-0.23.48": {
         "runtime_dependencies": [
           {
+            "name": "aws_lc_rs",
+            "package_key": "aws-lc-rs-1.19.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
             "name": "log",
             "package_key": "log-0.4.35",
             "kind": "normal",
@@ -1844,16 +2014,6 @@
             ],
             "uses_default_features": false,
             "optional": false,
-            "target": null,
-            "tree": "target"
-          },
-          {
-            "name": "ring",
-            "package_key": "ring-0.17.14",
-            "kind": "normal",
-            "features": [],
-            "uses_default_features": true,
-            "optional": true,
             "target": null,
             "tree": "target"
           },
@@ -1904,9 +2064,10 @@
         ],
         "build_dependencies": [],
         "features": [
+          "aws-lc-rs",
+          "aws_lc_rs",
           "log",
           "logging",
-          "ring",
           "std",
           "tls12"
         ]
@@ -1934,8 +2095,8 @@
       "rustls-webpki-0.103.17": {
         "runtime_dependencies": [
           {
-            "name": "ring",
-            "package_key": "ring-0.17.14",
+            "name": "aws_lc_rs",
+            "package_key": "aws-lc-rs-1.19.0",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -1967,7 +2128,7 @@
         "build_dependencies": [],
         "features": [
           "alloc",
-          "ring",
+          "aws-lc-rs",
           "std"
         ]
       },
@@ -2243,7 +2404,7 @@
           },
           {
             "name": "memchr",
-            "package_key": "memchr-2.8.3",
+            "package_key": "memchr-2.8.4",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -3078,7 +3239,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "ureq-3.5.2": {
+      "ureq-3.6.0": {
         "runtime_dependencies": [
           {
             "name": "base64",
@@ -3140,7 +3301,7 @@
           },
           {
             "name": "ureq_proto",
-            "package_key": "ureq-proto-0.7.1",
+            "package_key": "ureq-proto-0.7.2",
             "kind": "normal",
             "features": [
               "client"
@@ -3173,7 +3334,7 @@
         ],
         "build_dependencies": [],
         "features": [
-          "_ring",
+          "_aws-lc-rs",
           "_rustls",
           "_tls",
           "rustls",
@@ -3182,7 +3343,7 @@
           "socks-proxy"
         ]
       },
-      "ureq-proto-0.7.1": {
+      "ureq-proto-0.7.2": {
         "runtime_dependencies": [
           {
             "name": "base64",
@@ -3373,7 +3534,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -3622,7 +3783,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -3632,9 +3793,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -3748,7 +3907,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -4005,7 +4164,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4015,9 +4174,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -4162,7 +4319,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -4419,7 +4576,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4429,9 +4586,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -4586,7 +4741,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -4820,7 +4975,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -4830,9 +4985,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -4956,7 +5109,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -5198,7 +5351,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -5208,9 +5361,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -5365,7 +5516,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -5607,7 +5758,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.12.0",
+                "package_key": "cc-1.13.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": false,
@@ -5617,9 +5768,7 @@
               }
             ],
             "features": [
-              "alloc",
-              "default",
-              "dev_urandom_fallback"
+              "alloc"
             ]
           },
           "rustix-1.1.6": {
@@ -5771,6 +5920,16 @@
     "autocfg-1.5.1": {
       "edition": "2015"
     },
+    "aws-lc-rs-1.19.0": {
+      "edition": "2021",
+      "build_script": "build.rs",
+      "links": "aws_lc_rs_1_19_0_sys"
+    },
+    "aws-lc-sys-0.47.0": {
+      "edition": "2021",
+      "build_script": "builder/main.rs",
+      "links": "aws_lc_0_47_0"
+    },
     "base64-0.23.1": {
       "edition": "2021"
     },
@@ -5787,7 +5946,7 @@
     "bytes-1.12.2": {
       "edition": "2021"
     },
-    "cc-1.12.0": {
+    "cc-1.13.0": {
       "edition": "2021"
     },
     "cfg-if-1.0.5": {
@@ -5815,6 +5974,9 @@
     "clap_lex-1.1.2": {
       "edition": "2024"
     },
+    "cmake-0.1.58": {
+      "edition": "2021"
+    },
     "colorchoice-1.0.6": {
       "edition": "2021"
     },
@@ -5830,6 +5992,9 @@
     },
     "difflib-0.4.0": {
       "edition": "2015"
+    },
+    "dunce-1.0.5": {
+      "edition": "2021"
     },
     "dyn-clone-1.0.20": {
       "edition": "2018"
@@ -5847,10 +6012,13 @@
       "edition": "2018",
       "build_script": "build.rs"
     },
-    "find-msvc-tools-0.1.16": {
+    "find-msvc-tools-0.1.17": {
       "edition": "2021"
     },
     "float-cmp-0.10.0": {
+      "edition": "2018"
+    },
+    "fs_extra-1.3.0": {
       "edition": "2018"
     },
     "gen-macros-0.1.59": {
@@ -5908,6 +6076,9 @@
     "itoa-1.0.19": {
       "edition": "2021"
     },
+    "jobserver-0.1.35": {
+      "edition": "2021"
+    },
     "libc-0.2.191": {
       "edition": "2021",
       "build_script": "build.rs"
@@ -5918,7 +6089,7 @@
     "log-0.4.35": {
       "edition": "2021"
     },
-    "memchr-2.8.3": {
+    "memchr-2.8.4": {
       "edition": "2021"
     },
     "mio-1.2.5": {
@@ -5927,7 +6098,7 @@
     "normalize-line-endings-0.3.0": {
       "edition": "2015"
     },
-    "noroshi-0.1.4": {
+    "noroshi-0.1.5": {
       "edition": "2024",
       "lib_target": {
         "name": "noroshi",
@@ -5974,6 +6145,9 @@
     },
     "pin-project-lite-0.2.19": {
       "edition": "2018"
+    },
+    "pkg-config-0.3.34": {
+      "edition": "2021"
     },
     "predicates-3.1.4": {
       "edition": "2021"
@@ -6176,10 +6350,10 @@
     "untrusted-0.9.0": {
       "edition": "2018"
     },
-    "ureq-3.5.2": {
+    "ureq-3.6.0": {
       "edition": "2024"
     },
-    "ureq-proto-0.7.1": {
+    "ureq-proto-0.7.2": {
       "edition": "2024"
     },
     "utf8-zero-0.8.1": {
