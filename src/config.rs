@@ -61,6 +61,8 @@ pub struct NtfyConfig {
     pub titles: BTreeMap<String, String>,
     #[serde(default)]
     pub click: Option<String>,
+    #[serde(default)]
+    pub proxy: Option<String>,
 }
 
 fn default_server() -> String {

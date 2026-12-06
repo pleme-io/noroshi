@@ -40,6 +40,7 @@ pub struct HttpRequest {
     pub url: String,
     pub content_type: &'static str,
     pub body: String,
+    pub proxy: Option<String>,
 }
 
 /// Why a sink could not deliver. Never carries a secret's contents.
@@ -72,24 +73,36 @@ pub trait Transport {
 
 pub struct Ureq {
     agent: ureq::Agent,
+    timeout: Duration,
 }
 
 impl Ureq {
     #[must_use]
     pub fn new(timeout: Duration) -> Self {
-        let config = ureq::Agent::config_builder()
+        Self {
+            agent: Self::config(timeout).build().into(),
+            timeout,
+        }
+    }
+
+    fn config(timeout: Duration) -> ureq::config::ConfigBuilder<ureq::typestate::AgentScope> {
+        ureq::Agent::config_builder()
             .timeout_global(Some(timeout))
             .http_status_as_error(false)
-            .build();
-        Self {
-            agent: config.into(),
-        }
+    }
+
+    fn agent_for(&self, request: &HttpRequest) -> Result<ureq::Agent, String> {
+        let Some(proxy) = &request.proxy else {
+            return Ok(self.agent.clone());
+        };
+        let proxy = ureq::Proxy::new(proxy).map_err(|e| format!("proxy {proxy}: {e}"))?;
+        Ok(Self::config(self.timeout).proxy(Some(proxy)).build().into())
     }
 }
 
 impl Transport for Ureq {
     fn send(&self, request: &HttpRequest) -> Result<u16, String> {
-        self.agent
+        self.agent_for(request)?
             .post(&request.url)
             .header("Content-Type", request.content_type)
             .send(request.body.as_str())
@@ -152,6 +165,7 @@ impl Sink for Discord {
             content_type: "application/json",
             body: json!({ "content": content, "allowed_mentions": { "parse": ["users"] } })
                 .to_string(),
+            proxy: None,
         })
     }
 
@@ -165,6 +179,7 @@ impl Sink for Discord {
             url,
             content_type: "application/json",
             body: json!({ "content": content, "allowed_mentions": { "parse": [] } }).to_string(),
+            proxy: None,
         })
     }
 }
@@ -214,7 +229,11 @@ fn valid_topic(topic: &str) -> bool {
 
 impl Sink for Ntfy {
     fn name(&self) -> String {
-        format!("ntfy {}", self.config.server.trim_end_matches('/'))
+        let server = self.config.server.trim_end_matches('/');
+        match &self.config.proxy {
+            Some(proxy) => format!("ntfy {server} via {proxy}"),
+            None => format!("ntfy {server}"),
+        }
     }
 
     fn request(&self, alert: &Alert) -> Result<HttpRequest, SinkError> {
@@ -272,6 +291,7 @@ impl Ntfy {
             url: format!("{server}/"),
             content_type: "application/json",
             body: body.to_string(),
+            proxy: self.config.proxy.clone(),
         })
     }
 }
@@ -388,6 +408,7 @@ mod tests {
                 tags: BTreeMap::from([("Stop".into(), vec!["white_check_mark".into()])]),
                 titles: BTreeMap::new(),
                 click: None,
+                proxy: None,
             },
             render: Render::default(),
         }
@@ -612,6 +633,35 @@ mod tests {
                 Ok(200)
             }
         }
+    }
+
+    #[test]
+    fn an_ntfy_proxy_rides_every_ntfy_request_and_names_the_backend() {
+        let dir = tempfile::tempdir().unwrap();
+        let config = Config {
+            ntfy: Some(NtfyConfig {
+                servers: vec!["https://ntfy.sh".into(), "https://fleet.example".into()],
+                proxy: Some("socks5h://relay.example:11081".into()),
+                ..ntfy(secret(&dir, "topic", "t0p1c")).config
+            }),
+            ..Config::default()
+        };
+        let all = sinks(&config);
+        assert_eq!(
+            all.iter().map(|s| s.name()).collect::<Vec<_>>(),
+            [
+                "ntfy https://ntfy.sh via socks5h://relay.example:11081",
+                "ntfy https://fleet.example via socks5h://relay.example:11081"
+            ]
+        );
+        for s in &all {
+            assert_eq!(
+                s.request(&alert("Stop")).unwrap().proxy.as_deref(),
+                Some("socks5h://relay.example:11081")
+            );
+        }
+        let direct = ntfy(secret(&dir, "topic2", "t0p1c"));
+        assert_eq!(direct.request(&alert("Stop")).unwrap().proxy, None);
     }
 
     #[test]

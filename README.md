@@ -31,6 +31,7 @@ ntfy:
   server: https://ntfy.sh       # default; the single-server spelling
   servers: [https://plo.example.ts.net:2586, https://ntfy.sh]  # each gets its own copy; replaces server
   topic_file: /path/to/topic    # read at run time; the topic is a secret
+  proxy: socks5h://relay.example:11080       # optional; every ntfy server is reached through it
   priorities: { Stop: 5, Notification: 4 }   # 1..5, default 3
   tags: { Stop: [white_check_mark] }
   titles: { Stop: "Done" }
@@ -43,6 +44,11 @@ Every `servers` entry is a separate ntfy backend: a message is published to
 each, one failure never stops the others, and `noroshi send` succeeds when any
 one delivers. A fleet's own ntfy goes first and ntfy.sh stays as the phone's
 fan-out copy.
+
+`ntfy.proxy` sends every ntfy request through one relay (`socks5h://`, `socks5://`
+or `http://`), for a host whose own egress cannot reach the server. Backends are
+then named `ntfy <server> via <proxy>`. Unset, the `ALL_PROXY` / `HTTPS_PROXY`
+environment applies as before.
 
 Secrets are never values in the config, only paths read when an alert fires, so
 a topic or webhook never lands in a Nix store path. ntfy is published as JSON to

@@ -179,6 +179,59 @@ fn send_delivers_a_composed_message_and_refuses_a_bad_one() {
         .failure();
 }
 
+fn mock_socks() -> (String, mpsc::Receiver<String>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("socks5h://{}", listener.local_addr().unwrap());
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        let Some(Ok(mut stream)) = listener.incoming().next() else {
+            return;
+        };
+        let mut greeting = [0u8; 2];
+        stream.read_exact(&mut greeting).unwrap();
+        let mut methods = vec![0u8; usize::from(greeting[1])];
+        stream.read_exact(&mut methods).unwrap();
+        stream.write_all(&[5, 0]).unwrap();
+        let mut head = [0u8; 5];
+        stream.read_exact(&mut head).unwrap();
+        let mut host = vec![0u8; usize::from(head[4])];
+        stream.read_exact(&mut host).unwrap();
+        let mut port = [0u8; 2];
+        stream.read_exact(&mut port).unwrap();
+        let _ = stream.write_all(&[5, 1, 0, 1, 0, 0, 0, 0, 0, 0]);
+        tx.send(format!(
+            "{} {}:{}",
+            head[1],
+            String::from_utf8_lossy(&host),
+            u16::from_be_bytes(port)
+        ))
+        .unwrap();
+    });
+    (url, rx)
+}
+
+#[test]
+fn send_reaches_ntfy_through_the_configured_socks_relay_by_name() {
+    let (proxy, rx) = mock_socks();
+    let dir = setup("https://ntfy.invalid", "{}");
+    let path = dir.path().join("noroshi.yaml");
+    let mut config: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    config["ntfy"]["proxy"] = serde_json::json!(proxy);
+    std::fs::write(&path, config.to_string()).unwrap();
+    noroshi(&dir, &["send"])
+        .write_stdin(r#"{"title":"t","message":"m"}"#)
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains(format!(
+            "ntfy https://ntfy.invalid via {proxy}"
+        )));
+    assert_eq!(
+        rx.recv_timeout(std::time::Duration::from_secs(5)).unwrap(),
+        "1 ntfy.invalid:443"
+    );
+}
+
 fn webhook_setup(url: &str, hosts: Option<&[&str]>) -> TempDir {
     let dir = TempDir::new().unwrap();
     std::fs::write(dir.path().join("hook"), format!("{url}\n")).unwrap();

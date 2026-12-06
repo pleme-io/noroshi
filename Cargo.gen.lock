@@ -2,7 +2,7 @@
   "schema_version": 2,
   "cargo_lock_sha256": "945acbf3e8b1d81e0ffd306673442c3906b08dc46000b1a20f2c2be3d3bf0046",
   "manifest_sha256": {
-    "Cargo.toml": "0d0b583353a71cbe326a9dfe93223e1a557cdad8838a386a87c261610ec92649"
+    "Cargo.toml": "6c2b559c62f421887891e0fdf57577bb6efe18eb514fa8fa2f120a27d9c25702"
   },
   "target_resolves": {
     "base": {
@@ -1259,7 +1259,8 @@
             "package_key": "ureq-3.5.2",
             "kind": "normal",
             "features": [
-              "rustls"
+              "rustls",
+              "socks-proxy"
             ],
             "uses_default_features": false,
             "optional": false,
@@ -3177,7 +3178,8 @@
           "_tls",
           "rustls",
           "rustls-no-provider",
-          "rustls-webpki-roots"
+          "rustls-webpki-roots",
+          "socks-proxy"
         ]
       },
       "ureq-proto-0.7.1": {
