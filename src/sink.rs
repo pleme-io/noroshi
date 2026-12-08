@@ -89,6 +89,7 @@ impl Ureq {
         ureq::Agent::config_builder()
             .timeout_global(Some(timeout))
             .http_status_as_error(false)
+            .ip_family(ureq::config::IpFamily::Ipv4Only)
     }
 
     fn agent_for(&self, request: &HttpRequest) -> Result<ureq::Agent, String> {
@@ -437,6 +438,15 @@ mod tests {
         let body: serde_json::Value =
             serde_json::from_str(&sink.request(&alert("SessionEnd")).unwrap().body).unwrap();
         assert_eq!(body["priority"], 3);
+    }
+
+    #[test]
+    fn the_transport_dials_ipv4_only_so_a_host_without_a_v6_route_still_delivers() {
+        let t = Ureq::new(Duration::from_secs(5));
+        assert_eq!(
+            t.agent.config().ip_family(),
+            ureq::config::IpFamily::Ipv4Only
+        );
     }
 
     #[test]
