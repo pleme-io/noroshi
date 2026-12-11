@@ -6,7 +6,7 @@ use ureq::http::Uri;
 use ureq::http::uri::Authority;
 
 use crate::alert::Alert;
-use crate::config::{Config, DISCORD_HOSTS, NtfyConfig, Priority, Render};
+use crate::config::{Config, DISCORD_HOSTS, NtfyConfig, NtfyDelivery, Priority, Render};
 
 const DISCORD_WEBHOOK_PATH: &str = "/api/webhooks/";
 
@@ -69,6 +69,36 @@ pub trait Transport {
     ///
     /// Returns the transport failure; an HTTP status is a success at this layer.
     fn send(&self, request: &HttpRequest) -> Result<u16, String>;
+
+    fn pause(&self, length: Duration) {
+        std::thread::sleep(length);
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Route {
+    Configured,
+    DirectFallback,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Sent {
+    pub status: u16,
+    pub route: Route,
+    pub tries: u32,
+}
+
+impl std::fmt::Display for Sent {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "HTTP {}", self.status)?;
+        if self.tries > 1 {
+            write!(f, ", try {}", self.tries)?;
+        }
+        if self.route == Route::DirectFallback {
+            write!(f, ", direct after the proxy failed")?;
+        }
+        Ok(())
+    }
 }
 
 pub struct Ureq {
@@ -124,6 +154,10 @@ pub trait Sink {
     ///
     /// Returns why this sink cannot deliver right now.
     fn message_request(&self, message: &Message) -> Result<HttpRequest, SinkError>;
+
+    fn delivery(&self) -> NtfyDelivery {
+        NtfyDelivery::default()
+    }
 }
 
 fn read_secret(path: &Path) -> Result<String, SinkError> {
@@ -262,6 +296,10 @@ impl Sink for Ntfy {
     fn message_request(&self, message: &Message) -> Result<HttpRequest, SinkError> {
         self.post(message)
     }
+
+    fn delivery(&self) -> NtfyDelivery {
+        self.config.delivery
+    }
 }
 
 impl Ntfy {
@@ -332,14 +370,9 @@ pub fn deliver(
     sink: &dyn Sink,
     alert: &Alert,
     transport: &dyn Transport,
-) -> Result<u16, SinkError> {
+) -> Result<Sent, SinkError> {
     let request = sink.request(alert)?;
-    let status = transport.send(&request).map_err(SinkError::Transport)?;
-    if (200..300).contains(&status) {
-        Ok(status)
-    } else {
-        Err(SinkError::Status(status))
-    }
+    transmit(&request, sink.delivery(), transport)
 }
 
 /// # Errors
@@ -349,14 +382,70 @@ pub fn deliver_message(
     sink: &dyn Sink,
     message: &Message,
     transport: &dyn Transport,
-) -> Result<u16, SinkError> {
+) -> Result<Sent, SinkError> {
     let request = sink.message_request(message)?;
-    let status = transport.send(&request).map_err(SinkError::Transport)?;
-    if (200..300).contains(&status) {
-        Ok(status)
-    } else {
-        Err(SinkError::Status(status))
+    transmit(&request, sink.delivery(), transport)
+}
+
+fn transmit(
+    request: &HttpRequest,
+    policy: NtfyDelivery,
+    transport: &dyn Transport,
+) -> Result<Sent, SinkError> {
+    let (outcome, tries) = attempt(request, policy, transport, 0);
+    match outcome {
+        Err(SinkError::Transport(cause)) if policy.direct_fallback && request.proxy.is_some() => {
+            let direct = HttpRequest {
+                proxy: None,
+                ..request.clone()
+            };
+            let (fallback, _) = attempt(&direct, policy, transport, tries);
+            match fallback {
+                Ok(sent) => Ok(Sent {
+                    route: Route::DirectFallback,
+                    ..sent
+                }),
+                Err(SinkError::Transport(direct)) => {
+                    Err(SinkError::Transport(format!("{cause}; direct: {direct}")))
+                }
+                Err(e) => Err(e),
+            }
+        }
+        other => other,
     }
+}
+
+fn attempt(
+    request: &HttpRequest,
+    policy: NtfyDelivery,
+    transport: &dyn Transport,
+    before: u32,
+) -> (Result<Sent, SinkError>, u32) {
+    let attempts = policy.attempts.max(1);
+    let mut pause = Duration::from_millis(policy.backoff_ms);
+    let mut last = SinkError::Transport("no attempt was made".into());
+    for n in 1..=attempts {
+        if n > 1 {
+            transport.pause(pause);
+            pause = pause.saturating_mul(2);
+        }
+        match transport.send(request) {
+            Ok(status) if (200..300).contains(&status) => {
+                return (
+                    Ok(Sent {
+                        status,
+                        route: Route::Configured,
+                        tries: before + n,
+                    }),
+                    before + n,
+                );
+            }
+            Ok(status) if status >= 500 => last = SinkError::Status(status),
+            Ok(status) => return (Err(SinkError::Status(status)), before + n),
+            Err(cause) => last = SinkError::Transport(cause),
+        }
+    }
+    (Err(last), before + attempts)
 }
 
 #[cfg(test)]
@@ -410,6 +499,7 @@ mod tests {
                 titles: BTreeMap::new(),
                 click: None,
                 proxy: None,
+                delivery: NtfyDelivery::default(),
             },
             render: Render::default(),
         }
@@ -555,7 +645,11 @@ mod tests {
         ] {
             let sink = discord(&dir, url, &DISCORD_HOSTS);
             let t = recording(204);
-            assert_eq!(deliver(&sink, &alert("Stop"), &t), Ok(204), "{url}");
+            assert_eq!(
+                deliver(&sink, &alert("Stop"), &t).map(|s| s.status),
+                Ok(204),
+                "{url}"
+            );
             assert_eq!(t.sent.borrow()[0].url, url);
         }
     }
@@ -622,7 +716,7 @@ mod tests {
         let t = recording(200);
         let results: Vec<_> = all
             .iter()
-            .map(|s| deliver(s.as_ref(), &alert("Stop"), &t))
+            .map(|s| deliver(s.as_ref(), &alert("Stop"), &t).map(|d| d.status))
             .collect();
         assert!(matches!(results[0], Err(SinkError::Missing(_))));
         assert_eq!(results[1], Ok(200));
@@ -698,7 +792,7 @@ mod tests {
         };
         let results: Vec<_> = all
             .iter()
-            .map(|s| deliver_message(s.as_ref(), &composed(), &t))
+            .map(|s| deliver_message(s.as_ref(), &composed(), &t).map(|d| d.status))
             .collect();
         assert_eq!(results[0], Ok(200));
         assert_eq!(results[1], Err(SinkError::Transport("timed out".into())));
@@ -737,6 +831,189 @@ mod tests {
         assert_eq!(
             deliver(&sink, &alert("Stop"), &recording(429)),
             Err(SinkError::Status(429))
+        );
+    }
+
+    struct Scripted {
+        answers: RefCell<Vec<Result<u16, String>>>,
+        sent: RefCell<Vec<Option<String>>>,
+        paused: RefCell<Vec<Duration>>,
+    }
+
+    impl Transport for Scripted {
+        fn send(&self, request: &HttpRequest) -> Result<u16, String> {
+            self.sent.borrow_mut().push(request.proxy.clone());
+            let mut a = self.answers.borrow_mut();
+            if a.is_empty() { Ok(200) } else { a.remove(0) }
+        }
+
+        fn pause(&self, length: Duration) {
+            self.paused.borrow_mut().push(length);
+        }
+    }
+
+    fn scripted(answers: Vec<Result<u16, String>>) -> Scripted {
+        Scripted {
+            answers: RefCell::new(answers),
+            sent: RefCell::new(Vec::new()),
+            paused: RefCell::new(Vec::new()),
+        }
+    }
+
+    const RELAY: &str = "socks5h://relay.example:11081";
+
+    fn proxied(dir: &tempfile::TempDir, delivery: NtfyDelivery) -> Ntfy {
+        let mut sink = ntfy(secret(dir, "topic", "t0p1c"));
+        sink.config.proxy = Some(RELAY.into());
+        sink.config.delivery = delivery;
+        sink
+    }
+
+    fn timeout() -> Result<u16, String> {
+        Err("timeout".into())
+    }
+
+    #[test]
+    fn a_proxied_send_is_tried_again_with_doubling_backoff_on_transport_failure_and_5xx() {
+        let dir = tempfile::tempdir().unwrap();
+        let sink = proxied(
+            &dir,
+            NtfyDelivery {
+                attempts: 3,
+                backoff_ms: 500,
+                direct_fallback: false,
+            },
+        );
+        let t = scripted(vec![timeout(), Ok(503), Ok(200)]);
+        let sent = deliver_message(&sink, &composed(), &t).unwrap();
+        assert_eq!(
+            sent,
+            Sent {
+                status: 200,
+                route: Route::Configured,
+                tries: 3
+            }
+        );
+        assert_eq!(*t.sent.borrow(), vec![Some(RELAY.to_string()); 3]);
+        assert_eq!(
+            *t.paused.borrow(),
+            [Duration::from_millis(500), Duration::from_millis(1000)]
+        );
+    }
+
+    #[test]
+    fn a_429_or_other_answer_is_not_tried_again_and_never_falls_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let sink = proxied(
+            &dir,
+            NtfyDelivery {
+                attempts: 3,
+                backoff_ms: 500,
+                direct_fallback: true,
+            },
+        );
+        let t = scripted(vec![Ok(429)]);
+        assert_eq!(
+            deliver(&sink, &alert("Stop"), &t),
+            Err(SinkError::Status(429))
+        );
+        assert_eq!(t.sent.borrow().len(), 1);
+        assert!(t.paused.borrow().is_empty());
+    }
+
+    #[test]
+    fn an_unreachable_proxy_falls_back_to_a_direct_send_only_when_configured() {
+        let dir = tempfile::tempdir().unwrap();
+        let on = proxied(
+            &dir,
+            NtfyDelivery {
+                attempts: 2,
+                backoff_ms: 100,
+                direct_fallback: true,
+            },
+        );
+        let t = scripted(vec![timeout(), timeout(), Ok(200)]);
+        let sent = deliver_message(&on, &composed(), &t).unwrap();
+        assert_eq!(
+            sent,
+            Sent {
+                status: 200,
+                route: Route::DirectFallback,
+                tries: 3
+            }
+        );
+        assert_eq!(
+            *t.sent.borrow(),
+            [Some(RELAY.to_string()), Some(RELAY.to_string()), None]
+        );
+
+        let off = proxied(
+            &dir,
+            NtfyDelivery {
+                attempts: 2,
+                backoff_ms: 100,
+                direct_fallback: false,
+            },
+        );
+        let t = scripted(vec![timeout(), timeout(), Ok(200)]);
+        assert_eq!(
+            deliver_message(&off, &composed(), &t),
+            Err(SinkError::Transport("timeout".into()))
+        );
+        assert_eq!(
+            *t.sent.borrow(),
+            [Some(RELAY.to_string()), Some(RELAY.to_string())]
+        );
+    }
+
+    #[test]
+    fn a_failed_fallback_names_both_routes_and_a_direct_sink_has_no_fallback() {
+        let dir = tempfile::tempdir().unwrap();
+        let on = proxied(
+            &dir,
+            NtfyDelivery {
+                attempts: 1,
+                backoff_ms: 100,
+                direct_fallback: true,
+            },
+        );
+        let t = scripted(vec![timeout(), Err("refused".into())]);
+        assert_eq!(
+            deliver_message(&on, &composed(), &t),
+            Err(SinkError::Transport("timeout; direct: refused".into()))
+        );
+        let mut direct = ntfy(secret(&dir, "topic2", "t0p1c"));
+        direct.config.delivery = NtfyDelivery {
+            attempts: 1,
+            backoff_ms: 100,
+            direct_fallback: true,
+        };
+        let t = scripted(vec![timeout(), Ok(200)]);
+        assert!(deliver_message(&direct, &composed(), &t).is_err());
+        assert_eq!(t.sent.borrow().len(), 1);
+    }
+
+    #[test]
+    fn the_default_delivery_is_the_single_attempt_noroshi_always_made() {
+        let dir = tempfile::tempdir().unwrap();
+        let sink = proxied(&dir, NtfyDelivery::default());
+        let t = scripted(vec![timeout(), Ok(200)]);
+        assert!(deliver_message(&sink, &composed(), &t).is_err());
+        assert_eq!(t.sent.borrow().len(), 1);
+        let cfg: NtfyConfig =
+            serde_yaml::from_str("topic_file: /t\nproxy: socks5h://r:1\n").unwrap();
+        assert_eq!(cfg.delivery, NtfyDelivery::default());
+        let cfg: NtfyConfig = serde_yaml::from_str(
+            "topic_file: /t\ndelivery: {attempts: 3, direct_fallback: true}\n",
+        )
+        .unwrap();
+        assert_eq!(
+            cfg.delivery,
+            NtfyDelivery {
+                attempts: 3,
+                backoff_ms: 1000,
+                direct_fallback: true
+            }
         );
     }
 }

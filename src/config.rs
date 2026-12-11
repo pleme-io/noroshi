@@ -63,6 +63,26 @@ pub struct NtfyConfig {
     pub click: Option<String>,
     #[serde(default)]
     pub proxy: Option<String>,
+    #[serde(default)]
+    pub delivery: NtfyDelivery,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(default)]
+pub struct NtfyDelivery {
+    pub attempts: u32,
+    pub backoff_ms: u64,
+    pub direct_fallback: bool,
+}
+
+impl Default for NtfyDelivery {
+    fn default() -> Self {
+        Self {
+            attempts: 1,
+            backoff_ms: 1000,
+            direct_fallback: false,
+        }
+    }
 }
 
 fn default_server() -> String {

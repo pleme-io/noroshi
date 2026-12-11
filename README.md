@@ -32,6 +32,7 @@ ntfy:
   servers: [https://plo.example.ts.net:2586, https://ntfy.sh]  # each gets its own copy; replaces server
   topic_file: /path/to/topic    # read at run time; the topic is a secret
   proxy: socks5h://relay.example:11080       # optional; every ntfy server is reached through it
+  delivery: { attempts: 3, backoff_ms: 1000, direct_fallback: false }  # default attempts 1
   priorities: { Stop: 5, Notification: 4 }   # 1..5, default 3
   tags: { Stop: [white_check_mark] }
   titles: { Stop: "Done" }
@@ -49,6 +50,13 @@ fan-out copy.
 or `http://`), for a host whose own egress cannot reach the server. Backends are
 then named `ntfy <server> via <proxy>`. Unset, the `ALL_PROXY` / `HTTPS_PROXY`
 environment applies as before.
+
+`ntfy.delivery` widens the single attempt. `attempts` tries a route again on a
+transport failure or a 5xx, pausing `backoff_ms` and doubling it each time; a
+429 or any other answer ends the route at once, so a rate limit is never
+hammered. `direct_fallback: true` sends once more with no proxy after every
+proxied try failed in transport; leave it off where policy requires the relay.
+A fallback delivery reports `direct after the proxy failed`.
 
 Secrets are never values in the config, only paths read when an alert fires, so
 a topic or webhook never lands in a Nix store path. ntfy is published as JSON to

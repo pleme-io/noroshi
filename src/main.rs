@@ -99,7 +99,7 @@ fn hook(explicit: Option<&Path>, explain: bool) {
     let transport = Ureq::new(TIMEOUT);
     for s in sink::sinks(&config) {
         match sink::deliver(s.as_ref(), &alert, &transport) {
-            Ok(status) if explain => eprintln!("noroshi: {}: sent (HTTP {status})", s.name()),
+            Ok(sent) if explain => eprintln!("noroshi: {}: sent ({sent})", s.name()),
             Ok(_) => {}
             Err(e) => eprintln!("noroshi: {}: {e}", s.name()),
         }
@@ -199,9 +199,9 @@ fn test(explicit: Option<&Path>, event: &str) -> ExitCode {
     let mut delivered = 0;
     for s in &sinks {
         match sink::deliver(s.as_ref(), &alert, &transport) {
-            Ok(status) => {
+            Ok(sent) => {
                 delivered += 1;
-                println!("backend {}: sent (HTTP {status})", s.name());
+                println!("backend {}: sent ({sent})", s.name());
             }
             Err(e) => println!("backend {}: {e}", s.name()),
         }
@@ -243,9 +243,9 @@ fn send(explicit: Option<&Path>) -> ExitCode {
     let mut delivered = 0;
     for s in &sinks {
         match sink::deliver_message(s.as_ref(), &message, &transport) {
-            Ok(status) => {
+            Ok(sent) => {
                 delivered += 1;
-                println!("backend {}: sent (HTTP {status})", s.name());
+                println!("backend {}: sent ({sent})", s.name());
             }
             Err(e) => eprintln!("noroshi: {}: {e}", s.name()),
         }
